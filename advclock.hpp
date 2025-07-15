@@ -7,6 +7,7 @@
 #ifndef ADVCLOCK_HPP_
 #define ADVCLOCK_HPP_
 
+#include <iomanip>
 #include "vendor/Timestamp/timestamp.hpp"
 
 #ifdef _ADVClock_STATIC_INSTANCE_TYPE_OVERRIDE
