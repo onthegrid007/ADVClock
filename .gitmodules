@@ -1,9 +1,9 @@
 [submodule "vendor/Timestamp"]
 	path = vendor/Timestamp
 	url = https://github.com/onthegrid007/Timestamp
-[submodule "vendor/fmt"]
-	path = vendor/fmt
-	url = https://github.com/fmtlib/fmt
 [submodule "vendor/PlatformDetection"]
 	path = vendor/PlatformDetection
 	url = https://github.com/onthegrid007/PlatformDetection
+[submodule "vendor/fmt"]
+	path = vendor/fmt
+	url = https://github.com/fmtlib/fmt
