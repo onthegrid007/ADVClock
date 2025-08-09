@@ -7,8 +7,6 @@
 #ifndef ADVCLOCK_HPP_
 #define ADVCLOCK_HPP_
 
-#include <iomanip>
-#include "vendor/fmt/include/fmt/chrono.h"
 #include "vendor/Timestamp/timestamp.hpp"
 
 #ifdef _ADVClock_STATIC_INSTANCE_TYPE_OVERRIDE
@@ -113,9 +111,11 @@ class _ADVClock : public _Timestamp<C, T, D> {
 		return ElapsedRuntimeCast<_RtnT, _ADVC_T>(elapsedDur(tareClock), p);
 	}
 
-	static const std::string GetDateTime(const std::string& fmt) {
-		const auto speed{std::chrono::system_clock::now()};
-    	return fmt::vformat("{:" + fmt + "}", fmt::make_format_args(speed));
+	static const std::string GetDateTime(const std::string&& fmt) {
+		const auto time{std::chrono::system_clock::to_time_t(std::chrono::system_clock::now())};
+		std::stringstream ss;
+		ss << std::put_time(std::localtime(&time), fmt.c_str());
+		return ss.str();
 	}
 };
 
